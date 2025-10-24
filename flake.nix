@@ -25,6 +25,8 @@
       {
         devShell = pkgs.mkShell {
           buildInputs = with pkgs; [
+            cargo-make
+            flip-link
             (naersk.buildPackage { src = inputs.rmkit; })
           ];
         };
