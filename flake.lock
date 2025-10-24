@@ -57,6 +57,22 @@
         "type": "indirect"
       }
     },
+    "nrfdfu": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1747901464,
+        "narHash": "sha256-ar40JZq2GG8JRotE1EItsp3IgCk260BgT4rZ4chceik=",
+        "owner": "knurling-rs",
+        "repo": "nrfdfu-rs",
+        "rev": "7fb4a5f30ba06d9567cca7ace3e39c4d57d09653",
+        "type": "github"
+      },
+      "original": {
+        "owner": "knurling-rs",
+        "repo": "nrfdfu-rs",
+        "type": "github"
+      }
+    },
     "rmkit": {
       "flake": false,
       "locked": {
@@ -77,6 +93,7 @@
       "inputs": {
         "naersk": "naersk",
         "nixpkgs": "nixpkgs",
+        "nrfdfu": "nrfdfu",
         "rmkit": "rmkit",
         "utils": "utils"
       }

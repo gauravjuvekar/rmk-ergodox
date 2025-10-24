@@ -9,6 +9,10 @@
       url = "github:haobogu/rmkit";
       flake = false;
     };
+    nrfdfu = {
+      url = "github:knurling-rs/nrfdfu-rs";
+      flake = false;
+    };
   };
   outputs =
     {
@@ -27,6 +31,7 @@
           buildInputs = with pkgs; [
             cargo-make
             flip-link
+            (naersk.buildPackage { src = inputs.nrfdfu; })
             (naersk.buildPackage { src = inputs.rmkit; })
           ];
         };
