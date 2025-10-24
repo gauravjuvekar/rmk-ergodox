@@ -1,17 +1,34 @@
 {
   inputs = {
     utils.url = "github:numtide/flake-utils";
+    naersk = {
+      url = "github:nix-community/naersk";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    rmkit = {
+      url = "github:haobogu/rmkit";
+      flake = false;
+    };
   };
-  outputs = { self, nixpkgs, utils }: utils.lib.eachDefaultSystem (system:
-    let
-      pkgs = nixpkgs.legacyPackages.${system};
-    in
+  outputs =
     {
-      devShell = pkgs.mkShell {
-        buildInputs = with pkgs; [
-          hello
-        ];
-      };
-    }
-  );
+      nixpkgs,
+      utils,
+      ...
+    }@inputs:
+    utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = nixpkgs.legacyPackages.${system};
+        naersk = pkgs.callPackage inputs.naersk { };
+      in
+      {
+        devShell = pkgs.mkShell {
+          buildInputs = with pkgs; [
+            (naersk.buildPackage { src = inputs.rmkit; })
+          ];
+        };
+        formatter = pkgs.nixfmt-tree;
+      }
+    );
 }
